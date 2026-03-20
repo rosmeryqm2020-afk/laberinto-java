@@ -1,0 +1,40 @@
+CREATE DATABASE SistemaRopaDB;
+GO
+
+USE SistemaRopaDB;
+GO
+
+CREATE TABLE Clientes(
+    ClienteID INT IDENTITY(1,1) PRIMARY KEY,
+    Nombre NVARCHAR(MAX) NOT NULL,
+    Email NVARCHAR(MAX) NOT NULL,
+    Telefono NVARCHAR(MAX) NOT NULL,
+    Direccion NVARCHAR(MAX) NOT NULL
+);
+
+CREATE TABLE Productos(
+    ProductoID INT IDENTITY(1,1) PRIMARY KEY,
+    Nombre NVARCHAR(MAX) NOT NULL,
+    Descripcion NVARCHAR(MAX) NOT NULL,
+    Precio DECIMAL(18,2) NOT NULL,
+    Stock INT NOT NULL,
+    Categoria NVARCHAR(MAX) NOT NULL
+);
+
+CREATE TABLE Ventas(
+    VentaID INT IDENTITY(1,1) PRIMARY KEY,
+    ClienteID INT NOT NULL,
+    Fecha DATETIME2 NOT NULL,
+    Total DECIMAL(18,2) NOT NULL,
+    FOREIGN KEY (ClienteID) REFERENCES Clientes(ClienteID) ON DELETE CASCADE
+);
+
+CREATE TABLE VentaDetalles(
+    VentaDetalleID INT IDENTITY(1,1) PRIMARY KEY,
+    VentaID INT NOT NULL,
+    ProductoID INT NOT NULL,
+    Cantidad INT NOT NULL,
+    PrecioUnitario DECIMAL(18,2) NOT NULL,
+    FOREIGN KEY (VentaID) REFERENCES Ventas(VentaID) ON DELETE CASCADE,
+    FOREIGN KEY (ProductoID) REFERENCES Productos(ProductoID) ON DELETE CASCADE
+);

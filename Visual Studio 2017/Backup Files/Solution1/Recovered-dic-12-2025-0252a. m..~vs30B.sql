@@ -1,0 +1,2 @@
+ALTER TABLE dbo.Usuarios
+ADD Email NVARCHAR(150);

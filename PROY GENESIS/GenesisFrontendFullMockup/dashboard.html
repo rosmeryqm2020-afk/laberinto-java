@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sistema Génesis - Panel Principal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="app-body">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-dot"></span>
+      <div class="brand-text">
+        <h1>Sistema Genesis</h1>
+        <span class="brand-version">Versión 1.0.0</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <ul>
+        <li class="active" data-section="inicio">🏠 Panel Principal</li>
+        <li data-section="mascotas">🐾 Registro de Mascotas</li>
+        <li data-section="adopciones">❤️ Adopciones</li>
+        <li data-section="historial">📋 Historial Médico</li>
+        <li data-section="voluntarios">👥 Voluntarios</li>
+        <li data-section="donaciones">💰 Donaciones y Finanzas</li>
+        <li data-section="alertas">⚠️ Alertas y Notificaciones</li>
+        <li data-section="reportes">📊 Reportes y Estadísticas</li>
+      </ul>
+    </nav>
+
+    <button id="btnLogout" class="btn-sidebar-logout">Cerrar sesión</button>
+  </aside>
+
+  <main class="main-content">
+    <header class="main-header">
+      <div>
+        <h2 id="sectionTitle">¡Bienvenido de nuevo, Equipo Génesis!</h2>
+        <p class="main-subtitle">Resumen general del albergue y actividad reciente.</p>
+      </div>
+      <div class="user-pill">
+        <span class="user-avatar" id="userAvatar">R</span>
+        <div>
+          <p class="user-name" id="userNameLabel"></p>
+          <p class="user-role">Administrador</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- PANEL PRINCIPAL -->
+    <section id="sec-inicio" class="section visible">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Resumen General</h3>
+          <div class="summary-grid">
+            <div class="summary-item">
+              <span class="summary-label">Total de Mascotas Registradas</span>
+              <span class="summary-value" id="statMascotas">-</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Adopciones</span>
+              <span class="summary-value" id="statAdopciones">-</span>
+            </div>
+            <div class="summary-item">
+              <span class="summary-label">Donaciones este mes</span>
+              <span class="summary-value" id="statDonaciones">Bs 0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Alertas Importantes</h3>
+          <ul id="listaAlertas" class="alert-list"></ul>
+        </div>
+      </div>
+
+      <div class="card mt-16">
+        <h3>Actividad Reciente</h3>
+        <ul id="actividadReciente" class="activity-list">
+          <li>El sistema mostrará aquí las últimas acciones registradas (adopciones, donaciones, etc.).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- MASCOTAS -->
+    <section id="sec-mascotas" class="section">
+      <div class="section-header">
+        <h3>Registro de Mascotas</h3>
+        <button id="btnNuevaMascota" class="btn-primary">+ Nueva Mascota</button>
+      </div>
+      <div class="card no-padding">
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Nombre</th>
+                <th>Especie</th>
+                <th>Raza</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="tablaMascotas"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADOPCIONES -->
+    <section id="sec-adopciones" class="section">
+      <div class="section-header">
+        <h3>Solicitudes de Adopción</h3>
+      </div>
+      <div class="card no-padding">
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Mascota</th>
+                <th>Postulante</th>
+                <th>Correo</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="tablaAdopciones"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORIAL MÉDICO -->
+    <section id="sec-historial" class="section">
+      <div class="section-header">
+        <h3>Historial Médico</h3>
+      </div>
+      <div class="card">
+        <form id="formHistorialFiltro" class="inline-form">
+          <div class="form-group inline">
+            <label for="selectMascotaHist">Selecciona una mascota:</label>
+            <select id="selectMascotaHist"></select>
+          </div>
+          <button type="submit" class="btn-secondary">Ver historial</button>
+        </form>
+        <div class="table-wrapper mt-16">
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Diagnóstico</th>
+                <th>Tratamiento</th>
+                <th>Próxima revisión</th>
+              </tr>
+            </thead>
+            <tbody id="tablaHistorial"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- VOLUNTARIOS -->
+    <section id="sec-voluntarios" class="section">
+      <div class="section-header">
+        <h3>Voluntarios</h3>
+      </div>
+      <div class="card no-padding">
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Teléfono</th>
+                <th>Rol</th>
+                <th>Turno</th>
+              </tr>
+            </thead>
+            <tbody id="tablaVoluntarios"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- DONACIONES -->
+    <section id="sec-donaciones" class="section">
+      <div class="section-header">
+        <h3>Donaciones y Finanzas</h3>
+        <button id="btnNuevaDonacion" class="btn-primary">+ Registrar Donación</button>
+      </div>
+      <div class="card no-padding">
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Donante</th>
+                <th>Tipo</th>
+                <th>Monto</th>
+                <th>Fecha</th>
+              </tr>
+            </thead>
+            <tbody id="tablaDonaciones"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALERTAS -->
+    <section id="sec-alertas" class="section">
+      <div class="section-header">
+        <h3>Alertas y Notificaciones</h3>
+      </div>
+      <div class="card">
+        <ul id="listaAlertas2" class="alert-list"></ul>
+      </div>
+    </section>
+
+    <!-- REPORTES -->
+    <section id="sec-reportes" class="section">
+      <div class="section-header">
+        <h3>Reportes y Estadísticas</h3>
+      </div>
+      <div class="card">
+        <p>Resumen rápido:</p>
+        <ul class="activity-list" id="listaReportes">
+          <!-- Se llena desde JS con datos de resumen -->
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal nueva mascota -->
+  <div id="modalMascota" class="modal hidden">
+    <div class="modal-content">
+      <span class="modal-close" id="closeMascota">&times;</span>
+      <h2>Nueva Mascota</h2>
+      <form id="formMascota">
+        <div class="form-group">
+          <label for="mNombre">Nombre</label>
+          <input type="text" id="mNombre" required />
+        </div>
+        <div class="form-group">
+          <label for="mEspecie">Especie</label>
+          <input type="text" id="mEspecie" required />
+        </div>
+        <div class="form-group">
+          <label for="mRaza">Raza</label>
+          <input type="text" id="mRaza" />
+        </div>
+        <div class="form-group">
+          <label for="mEdad">Edad</label>
+          <input type="number" id="mEdad" min="0" />
+        </div>
+        <div class="form-group">
+          <label for="mSalud">Estado de salud</label>
+          <input type="text" id="mSalud" required />
+        </div>
+        <button type="submit" class="btn-primary full-width">Guardar</button>
+      </form>
+      <p id="msgMascota" class="message"></p>
+    </div>
+  </div>
+
+  <!-- Modal nueva donación -->
+  <div id="modalDonacion" class="modal hidden">
+    <div class="modal-content">
+      <span class="modal-close" id="closeDonacion">&times;</span>
+      <h2>Registrar Donación</h2>
+      <form id="formDonacion">
+        <div class="form-group">
+          <label for="dNombre">Donante</label>
+          <input type="text" id="dNombre" required />
+        </div>
+        <div class="form-group">
+          <label for="dEmail">Correo</label>
+          <input type="email" id="dEmail" />
+        </div>
+        <div class="form-group">
+          <label for="dTipo">Tipo</label>
+          <select id="dTipo">
+            <option value="Economica">Económica</option>
+            <option value="Especie">En especie</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="dMonto">Monto (Bs)</label>
+          <input type="number" id="dMonto" min="0" step="0.01" />
+        </div>
+        <div class="form-group">
+          <label for="dDetalle">Detalle</label>
+          <input type="text" id="dDetalle" />
+        </div>
+        <button type="submit" class="btn-primary full-width">Registrar</button>
+      </form>
+      <p id="msgDonacion" class="message"></p>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
